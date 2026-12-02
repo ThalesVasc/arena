@@ -40,7 +40,9 @@ static void titulo(int linha, int largura, Color cor, const char *texto){
 
 static int confirmar(void){
     int k;
-    do { k = Clic_keyCapture(); } while(k != Key_ENTER && k != Key_ESC);
+    do { 
+        k = Clic_keyCapture(); 
+    }while(k != Key_ENTER && k != Key_ESC);
     return k;
 }
 
@@ -84,7 +86,7 @@ bool interface_confirmar_revanche(void){
     while(Clic_keyCaptureNonBlocking() != EOF) {}
     return confirmar() == Key_ENTER;
 }
-/* Linhas fixas da moldura: 1 borda, 2 HUD, 3 separador, 4 em diante = arena. */
+
 #define LINHA_HUD        2
 #define LINHA_SEPARADOR  3
 #define LINHA_PRIMEIRA   4
@@ -92,7 +94,7 @@ void interface_definir_arena(Arena *a, int largura, int altura){
     a->largura = largura;
     a->altura  = altura;
     a->min_l   = LINHA_PRIMEIRA;
-    a->max_l   = altura - 1;          /* a ultima linha da moldura e a borda inferior */
+    a->max_l   = altura - 1;          
     a->min_c   = 2;
     a->max_c   = largura - 1;
 }
@@ -100,7 +102,7 @@ void interface_definir_arena(Arena *a, int largura, int altura){
 bool interface_preparar_arena(Arena *a){
     for(;;){
         int largura = Clic_getScreenWidth();
-        /* Clic_printBox nunca usa a ultima linha do terminal (evita rolagem) */
+        
         int altura  = Clic_getScreenHeight() - 1;
         if(largura >= ARENA_MIN_LARGURA && altura >= ARENA_MIN_ALTURA){
             interface_definir_arena(a, largura, altura);
@@ -123,7 +125,7 @@ bool interface_preparar_arena(Arena *a){
 void interface_desenhar_arena(const Arena *a){
     moldura(1, 1, a->largura, a->altura);
     Clic_setFontColor(Color_BLUE);
-    Clic_move(LINHA_SEPARADOR, 1);                  /* separa o HUD da area de jogo */
+    Clic_move(LINHA_SEPARADOR, 1);                  
     Clic_printSymbol(Symbol_T_SIDE_L);
     Clic_printHLine(a->largura - 2);
     Clic_printSymbol(Symbol_T_SIDE_R);
@@ -174,7 +176,7 @@ static void hud_lado(int coluna, bool bloco_primeiro, const char *nome, int cor,
     Clic_resetColor();
     if(!bloco_primeiro) { printf(" "); hud_bloco(cor); }
     printf(" ");
-    /* vida em texto: a cor reage aos eventos (dano = vermelho, cura = verde) */
+    
     Color cor_vida = Color_WHITE;
     if(destaque == DESTAQUE_DANO) cor_vida = Color_RED;
     if(destaque == DESTAQUE_CURA) cor_vida = Color_GREEN;
@@ -199,10 +201,11 @@ void interface_desenhar_hud(const Arena *a,
                             const int cores[INTERFACE_NUM_JOGADORES],
                             const Destaque destaque[INTERFACE_NUM_JOGADORES]){
     int lado = hud_largura_lado();
-    int col_esq = 3;                          /* coluna 1 = borda, 2 = margem */
-    int col_dir = a->largura - 1 - lado;      /* termina na coluna largura-2 (margem) */
+    int col_esq = 3;                          
+    int col_dir = a->largura - 1 - lado;      
     hud_lado(col_esq, true,  nomes[0], cores[0], vida[0], ammo[0], destaque[0]);
     hud_lado(col_dir, false, nomes[1], cores[1], vida[1], ammo[1], destaque[1]);
+
     /* placar acumulado no centro, na faixa livre entre os dois lados */
     int livre_ini = col_esq + lado;
     int livre_larg = col_dir - livre_ini;
@@ -210,14 +213,15 @@ void interface_desenhar_hud(const Arena *a,
     snprintf(placar, sizeof placar, "%d \u00d7 %d", pontos[0], pontos[1]);
     int larg = largura_texto(placar);
     Clic_move(LINHA_HUD, livre_ini);
-    printf("%*s", livre_larg, "");                              /* limpa o placar antigo */
+    printf("%*s", livre_larg, "");                              
     Clic_move(LINHA_HUD, livre_ini + (livre_larg - larg) / 2);
     Clic_setFontColor(Color_YELLOW);
     printf("%s", placar);
     Clic_resetColor();
     fflush(stdout);
 }
-/* Escreve o texto centralizado na area de jogo, com folga nas pontas para limpar o fundo. */
+/* Escreve o texto centralizado na area de jogo */
+
 static void texto_na_arena(const Arena *a, int linha, const char *texto){
     int larg = largura_texto(texto);
     int util = a->max_c - a->min_c + 1;
@@ -418,7 +422,7 @@ bool interface_escolher_jogadores(int cores[INTERFACE_NUM_JOGADORES],
             int ch = 0;
             if(k >= 'a' && k <= 'z')       ch = (len == 0) ? toupper(k) : k;
             else if(k >= '0' && k <= '9')  ch = k;
-            else if(k >= 'E' && k <= 'Z')  ch = k;      /* 'A'-'D' colidem com as setas */
+            else if(k >= 'E' && k <= 'Z')  ch = k;      
             if(ch){
                 nome[quem][len]     = (char)ch;
                 nome[quem][len + 1] = '\0';
@@ -459,7 +463,7 @@ void interface_mostrar_placar(void){
     confirmar();
 }
 
-/* Telas de rede: somente a interface conhece o teclado e o terminal. */
+
 void interface_aviso(const char *texto, const char *detalhe){
     int l,a; moldura_menu_tela_cheia(&l,&a);
     titulo(a/2-2,l,Color_CYAN,texto);
@@ -490,7 +494,7 @@ bool interface_personagem_rede(char *nome, int *cor, int proibida){
     if(!interface_campo("Digite seu nome",nome,INTERFACE_NOME_MAX,false)) return false;
     int i=0;
     if((int)PALETA[i]==proibida) i++;
-    interface_aviso("Escolha sua cor","Setas mudam | ENTER confirma | ESC cancela");
+    interface_aviso("Escolha sua Skin","Setas para mudar | ENTER confirma | ESC cancela");
     for(;;){
         Clic_move(Clic_getScreenHeight()/2+2,Clic_getScreenWidth()/2-3);
         Clic_setBackgroundColor(PALETA[i]); printf("        "); Clic_resetColor(); fflush(stdout);

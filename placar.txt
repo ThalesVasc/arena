@@ -1,0 +1,7 @@
+vencedor=2
+vida1=0
+vida2=3
+municao1=0
+municao2=0
+pontos1=0
+pontos2=0

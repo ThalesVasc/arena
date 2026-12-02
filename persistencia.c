@@ -2,7 +2,7 @@
 #include "persistencia.h"
 
 
-/* Grava os dados da ultima partida. Retorna false se nao conseguiu gravar. */
+/* Grava os dados da ultima partida  */
 bool interface_salvar_partida(int vencedor, const int vida[INTERFACE_NUM_JOGADORES],
                               const int ammo[INTERFACE_NUM_JOGADORES],
                               const int pontos[INTERFACE_NUM_JOGADORES]){

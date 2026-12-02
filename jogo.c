@@ -4,15 +4,15 @@
 #define ESPERA_MAX 150
 
 #define VIDA_INICIAL 3
-#define TIRO_TICKS   2          /* o tiro anda 1 casa a cada 2 frames */
+#define TIRO_TICKS   2          
 
-#define VIDA_MAX        10      /* limite de vida de cada jogador */
-#define CURA_MAX_VALOR  3       /* aparecem "V+1" ate "V+3" */
-#define CURA_LARGURA    3       /* "V+n" ocupa 3 colunas na tela */
+#define VIDA_MAX        10      
+#define CURA_MAX_VALOR  3       
+#define CURA_LARGURA    3       
 #define ESPERA_CURA_MIN 200
 #define ESPERA_CURA_MAX 400
 
-#define PULSO_QUADROS 10        /* quanto tempo um destaque do HUD dura (10 x 0,03 s) */
+#define PULSO_QUADROS 10        
 
 static int sortear(int minimo, int maximo){
     return minimo + rand() % (maximo - minimo + 1);
@@ -68,9 +68,9 @@ static bool mover(Estado *e, int i, int dl, int dc){
     int outro = 1 - i;
 
     if (!dentro(e, nl, nc)) return false;
-    if (nl == e->j[outro].l && nc == e->j[outro].c) return false;  /* ocupado */
+    if (nl == e->j[outro].l && nc == e->j[outro].c) return false;  
 
-    marcar_apagar(e, e->j[i].l, e->j[i].c, 1);      /* a casa antiga fica vazia */
+    marcar_apagar(e, e->j[i].l, e->j[i].c, 1);      
     e->j[i].l = nl;
     e->j[i].c = nc;
     return true;
@@ -111,7 +111,7 @@ static void atualizar_item(Estado *e){
     }
 }
 
-/* Sorteia uma posicao em que as 3 colunas de "V+n" cabem na arena e ficam livres. */
+
 static void gerar_cura(Estado *e){
     int l, c;
     bool livre;
@@ -133,7 +133,7 @@ static void gerar_cura(Estado *e){
     e->v.ativo = true;
 }
 
-/* Quem encostar em qualquer coluna do "V+n" recupera exatamente n de vida (maximo VIDA_MAX). */
+/* Recuperar vida */
 static void atualizar_cura(Estado *e){
     if(!e->v.ativo){
         if(--e->v.espera <= 0) gerar_cura(e);
@@ -153,14 +153,14 @@ static void atualizar_cura(Estado *e){
     }
 }
 
-/* ---------------------------------------------------------- combate */
 
-/* Gasta 1 de municao e cria um tiro na direcao em que o jogador olha. */
+
+/* Gasta 1 de municao  */
 static void disparar(Estado *e, int i){
     Jogador *p = &e->j[i];
 
     if(p->ammo <= 0) return;
-    if(!dentro(e, p->l + p->dl, p->c + p->dc)) return;   /* parede colada: nao gasta municao */
+    if(!dentro(e, p->l + p->dl, p->c + p->dc)) return;   /* tiro na parede*/
 
     for(int k = 0; k < MAX_TIROS; k++){
         if(!e->t[k].ativo){
@@ -207,7 +207,7 @@ static void verificar_fim(Estado *e){
     else if(m0)  e->vencedor = 1;
 }
 
-/* Um quadro de simulacao: recebe comandos, sem ler teclado ou desenhar. */
+
 void jogo_atualizar(Estado *e, const Comando comandos[2]){
     if(e->vencedor != -1) return;
     for(int i = 0; i < 2; i++){

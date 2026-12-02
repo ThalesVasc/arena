@@ -13,7 +13,7 @@ static void desenhar_hud(Estado *e){
     interface_desenhar_hud(&e->arena, e->nome, ammo, vida, pontos, cores, e->destaque);
 }
 
-/* Traduz o estado para chamadas da interface: apaga o que saiu, depois desenha. */
+
 static void desenhar_cena(Estado *e){
     for(int i = 0; i < e->n_apagar; i++)
         interface_apagar(e->apagar[i][0], e->apagar[i][1], e->apagar[i][2]);
@@ -31,8 +31,7 @@ static void desenhar_cena(Estado *e){
     desenhar_hud(e);
 }
 
-/* O modo local fornece os comandos; futuramente o host podera receber
- * o comando do segundo jogador pela rede, sem mudar jogo_atualizar. */
+
 static void jogar(const int cores[2], char nomes[2][INTERFACE_NOME_MAX + 1]){
     Estado e = {0};
     int pontos[2] = {0, 0}, ammo[2], vida[2];
@@ -119,7 +118,7 @@ static void jogar_rede(bool host){
         if(!interface_personagem_rede(e.nome[0],&cores[0],-1)) return;
         servidor=Server_create(PORTA);
         if(!servidor){ interface_erro_rede("Nao foi possivel abrir a porta 5000"); return; }
-        interface_aviso("Servidor pronto - porta 5000","Informe seu IP ao colega | ESC cancela");
+        interface_aviso("Servidor pronto - porta 5000","Informe o IP | ESC cancela");
         while(!(c=Server_acceptNonBlocking(servidor))){
             if(interface_cancelou()){ Server_close(servidor); return; }
             interface_pausar(0.05f);
@@ -128,7 +127,7 @@ static void jogar_rede(bool host){
         ok=rede_enviar_jogador(c,e.nome[0],cores[0]) && rede_receber_jogador(c,e.nome[1],&cores[1]);
     }else{
         char ip[16];
-        if(!interface_campo("Digite o IPv4 do servidor",ip,15,true)) return;
+        if(!interface_campo("Digite o IPv4 do servidor Da pra usar o comando : hostname -I no Linux e ipconfig no windows",ip,15,true)) return;
         interface_aviso("Conectando...","Aguarde");
         c=Client_connect(ip,PORTA);
         if(!c){ interface_erro_rede("Falha na conexao: confira IP e firewall"); return; }
